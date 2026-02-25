@@ -8,6 +8,11 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.keyframes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,6 +66,24 @@ fun AddHabitScreen(
         animationSpec = tween(durationMillis = 200),
         label = "saveButtonColor"
     )
+
+    val infiniteTransition = rememberInfiniteTransition(label = "saveButtonPulse")
+    val savePulseScaleRaw by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(
+            animation = keyframes {
+                durationMillis = 1200
+                1f at 0
+                1.05f at 550
+                1f at 1200
+            },
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "savePulseScale"
+    )
+
+    val savePulseScale = if (canSave) savePulseScaleRaw else 1f
 
     Column(
         modifier = Modifier
@@ -145,7 +168,9 @@ fun AddHabitScreen(
             },
             enabled = canSave,
             colors = ButtonDefaults.buttonColors(containerColor = saveButtonColor, disabledContainerColor = saveButtonColor),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .scale(savePulseScale)
         ) {
             Text("Save")
         }

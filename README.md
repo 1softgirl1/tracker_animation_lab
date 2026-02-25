@@ -50,7 +50,10 @@
 
 ### 4) `rememberInfiniteTransition` (пульсация/лоадер)
 
-- **Пока не реализовано**: в текущем коде проекта нет `rememberInfiniteTransition`.
+- `app/src/main/java/com/example/tracker/ui/screens/AddHabitScreen.kt`
+  - Пульсация кнопки **Save** через `rememberInfiniteTransition`.
+  - Анимируется только **scale** (1f → 1.05f → 1f), без изменения прозрачности.
+  - Пульсация активна только когда сохранение доступно (`canSave == true`).
 
 ### 5) (Опционально) `Crossfade` или `AnimatedContent`
 
@@ -64,4 +67,3 @@
 
 - Откройте корень проекта в Android Studio.
 - Запустите конфигурацию `app` на эмуляторе или устройстве.
-
